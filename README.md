@@ -2,6 +2,8 @@
 
 **Bryan Santos**, B.S. Environmental Engineering, Florida International University (FIU), December 2026
 
+**[Open the interactive map](https://bryansantos9156.github.io/hialeah-flood-risk/website/)** · **[Read the full report (PDF)](Hialeah_Flood_Risk_Report.pdf)**
+
 How much dry ground ("sponge") sits between Hialeah's streets and the wet-season water table, and how fast does it shrink as the sea rises?
 
 ![Depth to the October water table today and with 1 and 2 ft of sea-level rise](figures/fig1_depth_to_water_3_scenarios.png)
@@ -37,7 +39,8 @@ notebooks/   Step 1 Colab notebook (Virginia Key sea-level trend)
 scripts/     Steps 3-6, run inside ArcGIS Pro (Python window or notebook), in order
 figures/     report figures
 results/     tables and summaries (depth classes, validation, step notes)
-website/     interactive map (open website/index.html through a local web server)
+website/     interactive map (live at https://bryansantos9156.github.io/hialeah-flood-risk/website/)
+Hialeah_Flood_Risk_Report.pdf   full written report
 DATA_SOURCES.txt  every dataset, link, datum and citation
 ```
 Large GIS files are not stored here; `scripts/step3_get_data.py` downloads them again (about 1.7 GB).
