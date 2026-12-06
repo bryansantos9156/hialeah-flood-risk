@@ -1,0 +1,14 @@
+# Large GIS data is not stored in the repository; the scripts re-download it.
+data/
+data_raw/
+*.gdb/
+*.tif
+*.tfw
+*.ovr
+*.aux.xml
+*.aprx
+*.atbx
+ImportLog/
+Index/
+GpMessages/
+RasterFunctionTemplates/

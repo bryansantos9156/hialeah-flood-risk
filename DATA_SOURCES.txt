@@ -1,0 +1,30 @@
+Hialeah Flood-Risk Project - Data sources (Step 3, downloaded Dec 2, 2026)
+==========================================================================
+
+1. City of Hialeah boundary
+   Source: City of Hialeah GIS, EnerGov/Properties MapServer layer 8 (City_Boundary),
+           a copy of Miami-Dade County's municipal boundary layer (checked identical, 22.8 sq mi)
+   URL:    https://hgis.hialeahfl.gov/arcgis/rest/services/EnerGov/Properties/MapServer/8
+   Files:  data_raw/hialeah_boundary.geojson ; HialeahFloodProject.gdb/hialeah_boundary
+
+2. Ground elevation (bare-earth lidar DEM)
+   Source: U.S. Geological Survey 3D Elevation Program (3DEP), 1-meter DEM,
+           project FL_MiamiDade_D23 (tiles x56y286, x56y287, x57y286, x57y287)
+   URL:    https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/FL_MiamiDade_D23/TIFF/
+   Datum:  horizontal NAD83 / UTM zone 17N (meters); vertical NAVD 88 (meters, converted to feet x 3.28084)
+   Files:  data/dem_ft_navd88_1m_hialeah.tif (clipped to city limits)
+
+3. Wet-season groundwater level
+   Source: Prinos, S.T., and Dixon, J.F., 2016, Map 02: ArcGIS layer showing contours of the mean
+           of October water levels during the 2000-2009 water years (feet): USGS Data Release,
+           https://doi.org/10.5066/F7M61H9W  (ScienceBase item 56980701e4b039675d03d960)
+   Report: USGS Scientific Investigations Report 2016-5005, https://doi.org/10.3133/sir20165005
+   Datum:  contours in feet, 1-ft interval, NAVD 88 (per the data release's statistics tables)
+   Method: contours projected to UTM 17N and interpolated to a 10 m surface with Topo to Raster
+   Files:  HialeahFloodProject.gdb/gw_oct_mean_contours ; data/gw_oct_mean_ft_navd88_10m_hialeah.tif
+
+Quick check (inside Hialeah):
+   Ground elevation   min -13.19 ft, max 53.48 ft, mean 6.01 ft (NAVD 88)
+   Oct groundwater    min  -4.10 ft, max  2.10 ft, mean 0.61 ft (NAVD 88)
+
+Scripts: scripts/step3_get_data.py, scripts/step3_tidy_map.py, scripts/step3_style_dem.py
