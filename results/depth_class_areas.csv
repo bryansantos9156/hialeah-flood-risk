@@ -1,0 +1,19 @@
+scenario,depth_class,area_sq_mi,percent_of_land
+today,below 0 ft (at/above surface),0.044,0.21
+today,0-1 ft,0.084,0.4
+today,1-2 ft,0.126,0.6
+today,2-4 ft,1.2,5.67
+today,4-6 ft,12.18,57.52
+today,over 6 ft,7.541,35.61
+slr1ft,below 0 ft (at/above surface),0.128,0.61
+slr1ft,0-1 ft,0.126,0.6
+slr1ft,1-2 ft,0.21,0.99
+slr1ft,2-4 ft,5.577,26.34
+slr1ft,4-6 ft,12.646,59.72
+slr1ft,over 6 ft,2.489,11.76
+slr2ft,below 0 ft (at/above surface),0.254,1.2
+slr2ft,0-1 ft,0.21,0.99
+slr2ft,1-2 ft,0.99,4.68
+slr2ft,2-4 ft,12.18,57.52
+slr2ft,4-6 ft,6.315,29.82
+slr2ft,over 6 ft,1.226,5.79

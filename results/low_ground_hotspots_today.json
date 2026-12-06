@@ -1,0 +1,72 @@
+[
+ {
+  "acres": 13.6,
+  "dist_to_water_m": 314,
+  "lat": 25.92438,
+  "lon": -80.36236,
+  "near": "W 38th Ave, Hialeah, Florida, 33018"
+ },
+ {
+  "acres": 5.6,
+  "dist_to_water_m": 17,
+  "lat": 25.92662,
+  "lon": -80.35631,
+  "near": "NW 169th St, Hialeah, Florida, 33018"
+ },
+ {
+  "acres": 5.5,
+  "dist_to_water_m": 498,
+  "lat": 25.92187,
+  "lon": -80.36009,
+  "near": "Hialeah, Florida"
+ },
+ {
+  "acres": 5.4,
+  "dist_to_water_m": 94,
+  "lat": 25.90179,
+  "lon": -80.36314,
+  "near": "10294-10320 NW 142nd St, Hialeah, Florida, 33018"
+ },
+ {
+  "acres": 5.4,
+  "dist_to_water_m": 19,
+  "lat": 25.9002,
+  "lon": -80.34975,
+  "near": "Hialeah, Florida"
+ },
+ {
+  "acres": 3.2,
+  "dist_to_water_m": 25,
+  "lat": 25.90115,
+  "lon": -80.37106,
+  "near": "8565 NW 107th Ave, Hialeah, Florida, 33018"
+ },
+ {
+  "acres": 2.8,
+  "dist_to_water_m": 35,
+  "lat": 25.9,
+  "lon": -80.35327,
+  "near": "8200-8598 W 33rd Ave, Hialeah, Florida, 33018"
+ },
+ {
+  "acres": 2.6,
+  "dist_to_water_m": 238,
+  "lat": 25.90487,
+  "lon": -80.34862,
+  "near": "I-75 N, Hialeah, Florida, 33018"
+ },
+ {
+  "acres": 1.9,
+  "dist_to_water_m": 22,
+  "lat": 25.83997,
+  "lon": -80.30349,
+  "near": "W Okeechobee Rd, Hialeah, Florida, 33010"
+ },
+ {
+  "acres": 1.7,
+  "dist_to_water_m": 139,
+  "lat": 25.91307,
+  "lon": -80.35232,
+  "near": "3331 W 99th Pl, Hialeah, Florida, 33018"
+ }
+]

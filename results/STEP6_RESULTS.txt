@@ -1,0 +1,52 @@
+Hialeah Flood-Risk Project - Step 6: validation (Dec 5, 2026)
+=============================================================
+
+TEST 1 - FEMA FLOOD ZONES (City of Hialeah GIS copy of FEMA FIRM; high-risk = zones AE and AH)
+  Citywide, 47.8% of land is in the FEMA high-risk zone.
+  Share of each depth class (today) inside the high-risk zone:
+     below 0 ft   77.3%   (0.04 sq mi)
+     0-1 ft       97.6%   (0.08 sq mi)
+     1-2 ft       93.9%   (0.13 sq mi)
+     2-4 ft       78.0%   (1.20 sq mi)
+     4-6 ft       49.8%   (12.18 sq mi)
+     over 6 ft    38.3%   (7.54 sq mi)
+  -> The less dry ground the map shows, the more likely FEMA also rates the land high-risk.
+     Land with <2 ft of dry ground is ~2x as likely to be in the high-risk zone as the city overall.
+  Note: FEMA maps are built mainly from rainfall/surface-water models, not groundwater, so this is an
+  independent check, not the same data.
+
+TEST 2 - MIAMI-DADE 311 "FLOODING OR DRAINAGE" REPORTS, 2013-2026
+  220 reports with coordinates inside Hialeah city limits.
+  Depth to water at each report averaged over a 35 m window (reports sit at street addresses).
+                                   311 reports   whole city
+     median dry ground             5.46 ft       5.62 ft
+     share with < 4 ft dry ground  8.2%          4.9%     (1.7x)
+     share with < 5 ft dry ground  40.0%         26.6%    (1.5x)
+  Mann-Whitney U test (reports have less dry ground than the city): p = 0.001
+  -> Flooding reports come disproportionately from lower-lying, shallow-water-table areas.
+     The effect is real but modest: drainage problems also depend on clogged drains, pavement,
+     and pipe capacity, which this map does not include.
+  Caveats: Hialeah handles most drainage complaints through its own city system, so the county 311
+  data is a small sample; some reports may be duplicates of the same event.
+
+TEST 3 - AERIAL PHOTO CHECK of the 10 largest low spots: done by hand in ArcGIS Pro
+  (layer "Low-ground hotspots", field AERIAL_NOTE; city 2026 aerial photos added to the map).
+
+TEST 3 RESULTS - aerial check by B. Santos (City of Hialeah 2026 aerials), 10 largest low spots today:
+   1 W 38th Ave (13.6 ac)            wooded area
+   2 NW 169th St (5.6 ac)            wooded area
+   3 (NW Hialeah) (5.5 ac)           warehouse
+   4 NW 142nd St (5.4 ac)            retention pond
+   5 (NW Hialeah) (5.4 ac)           retention pond
+   6 8565 NW 107th Ave (3.2 ac)      retention pond
+   7 W 33rd Ave (2.8 ac)             wooded area
+   8 I-75 N (2.6 ac)                 detention basin
+   9 W Okeechobee Rd (1.9 ac)        underpass
+  10 W 99th Pl (1.7 ac)              detention basin
+  -> 5 of 10 are stormwater retention/detention basins: built low on purpose to hold water. The method
+     correctly finds where water collects, but these are infrastructure, not at-risk land.
+  -> 3 of 10 are wooded, undeveloped land in NW Hialeah: low today; would need fill and drainage if built on.
+  -> 2 of 10 are built up: a warehouse and the W Okeechobee Rd underpass (underpasses are classic
+     flood points).
+  -> Takeaway: Hialeah's most severely low ground today is mostly undeveloped or purpose-built for
+     stormwater. The bigger risk is the citywide "plateau" shift under sea-level rise (Step 4).

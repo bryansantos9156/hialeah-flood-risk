@@ -1,0 +1,45 @@
+{
+ "fema_by_class": [
+  [
+   "below 0 ft",
+   0.044,
+   77.3
+  ],
+  [
+   "0-1 ft",
+   0.084,
+   97.6
+  ],
+  [
+   "1-2 ft",
+   0.126,
+   93.9
+  ],
+  [
+   "2-4 ft",
+   1.2,
+   78.0
+  ],
+  [
+   "4-6 ft",
+   12.18,
+   49.8
+  ],
+  [
+   "over 6 ft",
+   7.541,
+   38.3
+  ]
+ ],
+ "fema_overall_pct": 47.8,
+ "reports_311": {
+  "n_reports": 220,
+  "median_reports_ft": 5.461243391036987,
+  "median_city_ft": 5.615749359130859,
+  "share_reports_lt4ft": 8.181818181818182,
+  "share_city_lt4ft": 4.886270244744264,
+  "share_reports_lt5ft": 40.0,
+  "share_city_lt5ft": 26.57808838470974,
+  "mann_whitney_p_reports_lower": 0.0013259168431602232
+ }
+}

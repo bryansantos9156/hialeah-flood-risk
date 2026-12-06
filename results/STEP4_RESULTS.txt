@@ -1,0 +1,38 @@
+Hialeah Flood-Risk Project - Step 4 results (Dec 5, 2026)
+=========================================================
+
+METHOD
+  depth to water (ft) = ground elevation (USGS 1 m lidar, averaged to 5 m) - October groundwater (USGS 2000-09 mean)
+  both in feet, NAVD 88
+  sea-level-rise scenarios: water table raised 1 ft and 2 ft (assumes 1:1 rise -- an upper bound)
+  open water removed: City of Hialeah GIS lakes (buffered 10 m for banks), primary canals (50 m wide),
+  secondary canals (20 m wide). Water = 1.63 sq mi; land analyzed = 21.18 sq mi.
+
+HEADLINE NUMBERS (share of Hialeah's land)
+                          today     +1 ft SLR   +2 ft SLR
+  less than 1 ft dry      0.6%      1.2%        2.2%     (0.13 -> 0.25 -> 0.46 sq mi, about 3.5x)
+  less than 2 ft dry      1.2%      2.2%        6.9%
+  less than 4 ft dry      6.9%      28.5%       64.4%
+  median depth to water   5.6 ft    4.6 ft      3.6 ft
+
+  Key pattern: most of Hialeah sits on a "plateau" with 4-6 ft of dry ground today (57.5% of land).
+  Because so much land is at nearly the same depth, each foot of rise moves a large share of the city
+  into the next class at once (e.g. land with <4 ft goes from 7% to 64% with 2 ft of rise).
+
+LARGEST LOW SPOTS TODAY (<1 ft of dry ground; see low_ground_hotspots_today.json)
+  mostly northwest Hialeah (ZIP 33018): near W 38th Ave, NW 169th St, NW 142nd St, I-75, W 33rd Ave
+  also: W Okeechobee Rd (33010), along the Miami Canal (C-6)
+  to verify in Step 6 against aerial photos, FEMA flood zones and 311 flooding reports
+
+CHECKS DONE
+  - first run used a 20 m canal mask; ~half the "low ground" was canal/lake edges -> widened mask (v1 kept)
+  - fixed a processing-setting bug on re-run (25 m cells); final run verified 5 m cells, land+water = city area
+
+LIMITATIONS (for the Discussion section)
+  1. 1:1 rise of the water table with sea level is an upper bound; Hialeah is inland and canal water
+     levels are controlled by SFWMD structures, so the real rise may be smaller.
+  2. The groundwater map is a 2000-2009 average. Sea level at Virginia Key has risen roughly 0.4 ft since the
+     middle of that period, so "today" may be somewhat optimistic (true present conditions likely fall
+     between "today" and "+1 ft").
+  3. Mean October levels, not storm peaks: during heavy rain the water table rises temporarily above this.
+  4. Groundwater contours are 1 ft apart and interpolated; lidar can include artifacts; 5 m grid smooths small features.
