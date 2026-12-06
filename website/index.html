@@ -31,6 +31,11 @@ h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:clamp(26px,3vw,34px)}
 .main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);margin-top:26px;align-items:start}
 .mapbox{position:relative;background:var(--panel);border-radius:6px;overflow:hidden}
 #map{display:block;margin:0 auto;touch-action:manipulation;cursor:crosshair}
+.zoom{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.zoom button{width:44px;height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 22px/1 Barlow,sans-serif;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.zoom button:disabled{opacity:.4;cursor:default}
+.zoom #zr{font-size:13px}
+#map.pan{cursor:grab}#map.pan.drag{cursor:grabbing}
 .readout{position:absolute;left:10px;bottom:10px;right:10px;background:color-mix(in srgb,var(--bg) 92%,transparent);border-radius:4px;padding:6px 10px;font-size:14px;pointer-events:none}
 .ctl label{font-weight:600;display:block}
 .rise{font-family:"Barlow Condensed";font-size:44px;font-weight:700;color:var(--teal);line-height:1}
@@ -58,8 +63,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-o
   <div class="main">
     <div>
       <div class="mapbox"><canvas id="map" aria-label="Map of Hialeah colored by depth to the water table"></canvas>
+        <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zr" aria-label="Show the whole city">All</button></div>
         <div class="readout" id="readout">Loading the lidar grid…</div></div>
-      <p class="note">Each square is 20 m (66 ft). Black outline: city limits. Gray: major roads. Blue: canals and lakes. Numbered dots: the ten largest low spots today.</p>
+      <p class="note">Zoom with + and &minus; or double-click; drag to move around when zoomed in. Each square is 20 m (66 ft). Black outline: city limits. Gray: major roads. Blue: canals and lakes. Numbered dots: the ten largest low spots today.</p>
     </div>
     <div class="ctl">
       <label for="slr">Sea-level rise (water table raised by)</label>
@@ -147,7 +153,17 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const fmtRoad=n=>n.replace(/\b(Nw|Ne|Sw|Se|Sr|Tpke|Ext)\b/g,m=>({Nw:"NW",Ne:"NE",Sw:"SW",Se:"SE",Sr:"SR",Tpke:"Tpke",Ext:"Ext"}[m])).replace(/(\d+)(St|Nd|Rd|Th)\b/g,(m,a,b)=>a+b.toLowerCase());
 let G,C,V,rise=0,sel=-1,lut=new Uint32Array(256);
 const cv=$("map"),ctx=cv.getContext("2d"),off=document.createElement("canvas"),octx=off.getContext("2d");
-let img,cells,scale=1;
+let img,cells,scale=1,z=1,vx=0,vy=0,cw=0,chh=0;
+const ZMAX=12;
+const k=()=>scale*z, X=gx=>(gx-vx)*k(), Y=gy=>(gy-vy)*k();
+function clampView(){const vw=G.w/z,vh=G.h/z;vx=Math.min(Math.max(0,vx),G.w-vw);vy=Math.min(Math.max(0,vy),G.h-vh)}
+function zoomAt(f,px,py){
+  if(!G)return;if(px===undefined){px=cw/2;py=chh/2}
+  const gx=vx+px/k(),gy=vy+py/k();z=Math.min(ZMAX,Math.max(1,z*f));
+  vx=gx-px/k();vy=gy-py/k();clampView();syncZoomUI();draw()}
+function zoomTo(gx,gy,zz){z=Math.min(ZMAX,Math.max(1,zz));vx=gx-cw/2/k();vy=gy-chh/2/k();clampView();syncZoomUI();draw()}
+function syncZoomUI(){$("zin").disabled=z>=ZMAX;$("zout").disabled=z<=1;$("zr").disabled=z<=1;
+  cv.classList.toggle("pan",z>1);cv.style.touchAction=z>1?"none":"pan-y"}
 
 const probe=document.createElement("i");probe.style.display="none";document.body.appendChild(probe);
 function col(v){probe.style.color="var("+v+")";const m=getComputedStyle(probe).color.match(/[\d.]+/g)||[0,0,0];return "#"+m.slice(0,3).map(x=>(+x|0).toString(16).padStart(2,"0")).join("")}
@@ -158,20 +174,21 @@ function buildLut(){
 }
 function paintGrid(){buildLut();const px=new Uint32Array(img.data.buffer);for(let i=0;i<cells.length;i++)px[i]=lut[cells[i]];octx.putImageData(img,0,0)}
 
-function path(pts){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0]*scale,p[1]*scale):ctx.moveTo(p[0]*scale,p[1]*scale))}
+function path(pts){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])))}
 function draw(){
   if(!G)return;
   const pw=cv.parentElement.clientWidth,w=Math.min(pw,Math.floor(Math.max(320,innerHeight*0.8)*G.w/G.h)),h=Math.round(w*G.h/G.w),dpr=window.devicePixelRatio||1;
   cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);cv.style.width=w+"px";cv.style.height=h+"px";
-  ctx.setTransform(dpr,0,0,dpr,0,0);scale=w/G.w;ctx.clearRect(0,0,w,h);
-  ctx.imageSmoothingEnabled=false;ctx.drawImage(off,0,0,w,h);
+  ctx.setTransform(dpr,0,0,dpr,0,0);scale=w/G.w;cw=w;chh=h;clampView();ctx.clearRect(0,0,w,h);
+  ctx.imageSmoothingEnabled=false;ctx.drawImage(off,vx,vy,G.w/z,G.h/z,0,0,w,h);
   const cs={getPropertyValue:col};
   ctx.lineJoin="round";
-  V.canals.forEach(c=>{ctx.strokeStyle="#2b7fb8";ctx.lineWidth=c.p?2.4:1.1;path(c.c);ctx.stroke()});
+  const lw=Math.min(2,1+(z-1)*0.15);
+  V.canals.forEach(c=>{ctx.strokeStyle="#2b7fb8";ctx.lineWidth=(c.p?2.4:1.1)*lw;path(c.c);ctx.stroke()});
   V.roads.forEach(r=>{ctx.strokeStyle=cs.getPropertyValue("--road");ctx.lineWidth=r.k===1?2:1.2;path(r.c);ctx.stroke()});
   ctx.strokeStyle=cs.getPropertyValue("--ink");ctx.lineWidth=1.6;V.boundary.forEach(b=>{path(b);ctx.closePath();ctx.stroke()});
   labelRoads(cs);
-  V.hotspots.forEach((s,i)=>{const x=s.xy[0]*scale,y=s.xy[1]*scale,r=i===sel?12:9;
+  V.hotspots.forEach((s,i)=>{const x=X(s.xy[0]),y=Y(s.xy[1]),r=i===sel?12:9;
     ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=i===sel?"#111":"#c40000";ctx.fill();ctx.lineWidth=2;ctx.strokeStyle="#fff";ctx.stroke();
     ctx.fillStyle="#fff";ctx.font="600 "+(i===sel?13:11)+"px Barlow";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(i+1,x,y+0.5)});
 }
@@ -180,9 +197,9 @@ function labelRoads(cs){
   const want={"W Okeechobee Rd":"W Okeechobee Rd","Sr 826 Ext":"Palmetto Expy","I 75 Ext":"I-75","Gratigny Pkwy":"Gratigny Pkwy"};
   Object.keys(want).forEach(n=>{
     let best=null,len=0;V.roads.filter(r=>r.n===n).forEach(r=>{for(let i=1;i<r.c.length;i++){const a=r.c[i-1],b=r.c[i],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L>len){len=L;best=[a,b]}}});
-    if(!best||len*scale<60)return;
+    if(!best||len*k()<60)return;
     let [a,b]=best;if(b[0]<a[0])[a,b]=[b,a];
-    const x=(a[0]+b[0])/2*scale,y=(a[1]+b[1])/2*scale,ang=Math.atan2(b[1]-a[1],b[0]-a[0]);
+    const x=X((a[0]+b[0])/2),y=Y((a[1]+b[1])/2),ang=Math.atan2(b[1]-a[1],b[0]-a[0]);
     ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.font="600 12px Barlow";ctx.textAlign="center";ctx.textBaseline="bottom";
     ctx.lineWidth=3;ctx.strokeStyle=cs.getPropertyValue("--bg");ctx.strokeText(want[n],0,-3);ctx.fillStyle=cs.getPropertyValue("--ink");ctx.fillText(want[n],0,-3);ctx.restore()});
 }
@@ -224,19 +241,27 @@ $("slr").addEventListener("input",e=>setRise(+e.target.value));
 $("presets").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setRise(+b.dataset.r)});
 
 function readAt(ev){
-  if(!G)return;const r=cv.getBoundingClientRect(),cx=Math.floor((ev.clientX-r.left)/scale),cy=Math.floor((ev.clientY-r.top)/scale);
+  if(!G)return;const r=cv.getBoundingClientRect(),cx=Math.floor(vx+(ev.clientX-r.left)/k()),cy=Math.floor(vy+(ev.clientY-r.top)/k());
   const v=(cx>=0&&cy>=0&&cx<G.w&&cy<G.h)?cells[cy*G.w+cx]:0;const o=$("readout");
   if(v===0){o.textContent="Point at the map to read the depth to water.";return}
   if(v===255){o.textContent="Lake or canal (removed from the analysis)";return}
-  const d=(v-1)*0.05-2-rise,k=CLS.findIndex(c=>d<c.u);
-  o.innerHTML=`Dry ground here: <b>${d.toFixed(1)} ft</b> <span class="mute">(${CLS[k].l}, 20 m average)</span>`;
+  const d=(v-1)*0.05-2-rise,q=CLS.findIndex(c=>d<c.u);
+  o.innerHTML=`Dry ground here: <b>${d.toFixed(1)} ft</b> <span class="mute">(${CLS[q].l}, 20 m average)</span>`;
 }
-cv.addEventListener("pointermove",readAt);cv.addEventListener("pointerdown",readAt);
+let drag=null;
+cv.addEventListener("pointerdown",ev=>{readAt(ev);if(z>1){drag={x:ev.clientX,y:ev.clientY,vx,vy};cv.classList.add("drag");try{cv.setPointerCapture(ev.pointerId)}catch(e){}}});
+cv.addEventListener("pointermove",ev=>{if(drag){vx=drag.vx-(ev.clientX-drag.x)/k();vy=drag.vy-(ev.clientY-drag.y)/k();clampView();draw()}else readAt(ev)});
+const endDrag=()=>{drag=null;cv.classList.remove("drag")};
+cv.addEventListener("pointerup",endDrag);cv.addEventListener("pointercancel",endDrag);
+cv.addEventListener("dblclick",ev=>{const r=cv.getBoundingClientRect();zoomAt(2,ev.clientX-r.left,ev.clientY-r.top)});
+$("zin").addEventListener("click",()=>zoomAt(2));$("zout").addEventListener("click",()=>zoomAt(0.5));
+$("zr").addEventListener("click",()=>{z=1;vx=0;vy=0;syncZoomUI();draw()});
 
 function renderHotspots(){
   $("hs").innerHTML=V.hotspots.map((h,i)=>`<li data-i="${i}" tabindex="0"><span class="n">${i+1}</span><span>${esc(String(h.near).replace(/, Florida/,""))}<br><span class="mute" style="font-size:14px">Aerial check: ${esc(h.note||"not checked")}</span></span><span class="a">${esc(h.acres)} ac</span></li>`).join("");
   $("hs").addEventListener("click",e=>{const li=e.target.closest("li");if(!li)return;sel=+li.dataset.i===sel?-1:+li.dataset.i;
-    document.querySelectorAll("#hs li").forEach(x=>x.classList.toggle("on",+x.dataset.i===sel));draw()});
+    document.querySelectorAll("#hs li").forEach(x=>x.classList.toggle("on",+x.dataset.i===sel));
+    if(sel>=0){const h=V.hotspots[sel];zoomTo(h.xy[0],h.xy[1],6);$("map").scrollIntoView({behavior:"smooth",block:"center"})}else draw()});
   $("hs").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.click()});
 }
 
@@ -249,7 +274,7 @@ Promise.all(["data/grid.json","data/curve.json","data/vectors.json"].map(u=>fetc
   const bin=atob(g.b64);cells=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)cells[i]=bin.charCodeAt(i);
   off.width=g.w;off.height=g.h;img=octx.createImageData(g.w,g.h);
   $("readout").textContent="Point at the map to read the depth to water.";
-  renderHotspots();update();
+  renderHotspots();syncZoomUI();update();
 }).catch(err=>{$("readout").textContent="Could not load the map data ("+err.message+").";});
 }
 </script>
