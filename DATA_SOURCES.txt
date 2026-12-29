@@ -14,7 +14,7 @@ Hialeah Flood-Risk Project - Data sources (Step 3, downloaded Dec 2, 2026)
    Datum:  horizontal NAD83 / UTM zone 17N (meters); vertical NAVD 88 (meters, converted to feet x 3.28084)
    Files:  data/dem_ft_navd88_1m_hialeah.tif (clipped to city limits)
 
-3. Wet-season groundwater level
+3. Wet-season groundwater level, FIRST VERSION (2000-09; replaced by source 4 in Step 7)
    Source: Prinos, S.T., and Dixon, J.F., 2016, Map 02: ArcGIS layer showing contours of the mean
            of October water levels during the 2000-2009 water years (feet): USGS Data Release,
            https://doi.org/10.5066/F7M61H9W  (ScienceBase item 56980701e4b039675d03d960)
@@ -23,8 +23,28 @@ Hialeah Flood-Risk Project - Data sources (Step 3, downloaded Dec 2, 2026)
    Method: contours projected to UTM 17N and interpolated to a 10 m surface with Topo to Raster
    Files:  HialeahFloodProject.gdb/gw_oct_mean_contours ; data/gw_oct_mean_ft_navd88_10m_hialeah.tif
 
-Quick check (inside Hialeah):
-   Ground elevation   min -13.19 ft, max 53.48 ft, mean 6.01 ft (NAVD 88)
-   Oct groundwater    min  -4.10 ft, max  2.10 ft, mean 0.61 ft (NAVD 88)
+4. Wet-season groundwater level, CURRENT (added Dec 29, 2026)
+   Source: Miami-Dade County, Groundwater Level Average October: average October groundwater table of
+           the Biscayne Aquifer for 2010-2019, prepared to update the county Public Works Manual (plate 2.2)
+   Page:   https://opendata.miamidade.gov/datasets/f919d99256624a73bfe2833feaa723e4
+   Data:   https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/GWLevelAvgOctober_gdb/FeatureServer/0
+   Datum:  contours in feet, 0.2-ft interval, NAVD 88
+   Method: contours around Hialeah projected to UTM 17N (simplified to within 8 m) and linearly interpolated.
+           Tested on the USGS contours, this matches Topo to Raster with a median difference of 0.01 ft.
+   Files:  data_small/gw_oct_mean_2010_2019_contours_hialeah.geojson
 
-Scripts: scripts/step3_get_data.py, scripts/step3_tidy_map.py, scripts/step3_style_dem.py
+5. Validation data
+   FEMA flood zones, lakes, canals, roads, 2026 aerial photos: City of Hialeah GIS,
+           https://hgis.hialeahfl.gov/arcgis/rest/services
+   311 Service Requests, 2013-2026: Miami-Dade County Open Data, https://gis-mdc.opendata.arcgis.com
+
+6. Sea level
+   NOAA CO-OPS, monthly mean sea level, station 8723214 (Virginia Key),
+           https://tidesandcurrents.noaa.gov/stationhome.html?id=8723214
+
+Quick check (inside Hialeah):
+   Ground elevation        min -13.19 ft, max 53.48 ft, mean 6.01 ft (NAVD 88, includes water)
+   Oct groundwater 2000-09 min  -4.10 ft, max  2.10 ft, mean 0.61 ft (NAVD 88)
+   Oct groundwater 2010-19 min   0.63 ft, max  2.37 ft, mean 1.27 ft (NAVD 88, land only)
+
+Scripts: scripts/step3_get_data.py, step3_tidy_map.py, step3_style_dem.py, step7_update_groundwater.py

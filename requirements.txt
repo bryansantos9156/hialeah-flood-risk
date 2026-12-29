@@ -1,0 +1,10 @@
+# Step 1 (Colab) and Step 7 run in regular Python. Steps 3-6 use arcpy, which comes with ArcGIS Pro.
+geopandas
+matplotlib
+numpy
+pandas
+pyogrio
+rasterio
+requests
+scipy
+statsmodels
