@@ -1,0 +1,39 @@
+Hialeah Flood-Risk Project - Step 7: newer groundwater baseline and corrected validation (Dec 29, 2026)
+=======================================================================================================
+
+WHAT CHANGED
+  Groundwater now comes from Miami-Dade County's average October water table for 2010-19 (0.2 ft contours),
+  instead of the USGS average for 2000-09 (1 ft contours). Under Hialeah's land it averages 1.27 ft NAVD 88
+  instead of 0.59 ft. Median difference +0.73 ft; 90% of land between -0.27 and +1.69 ft.
+
+HEADLINE NUMBERS (share of Hialeah's 21.18 sq mi of land; water table raised as much as the sea = upper bound)
+                          baseline   +1 ft     +2 ft
+  less than 1 ft dry      1.1%       1.8%      5.0%     (0.23 -> 0.38 -> 1.06 sq mi)
+  less than 2 ft dry      1.8%       5.0%      21.3%
+  less than 4 ft dry      21.3%      52.1%     80.4%
+  4 to 6 ft dry           59.0%      41.0%     15.5%
+  median depth to water   4.9 ft     3.9 ft    2.9 ft
+  First version (2000-09): less than 4 ft was 6.9% -> 28.5% -> 64.4%; median 5.6 ft at baseline.
+
+IF ONLY PART OF THE SEA-LEVEL RISE REACHES THE GROUNDWATER (land with less than 4 ft dry; baseline 21.3%)
+  share reaching groundwater    25%      50%      75%      100%
+  +1 ft sea-level rise          28.2%    35.8%    43.9%    52.1%
+  +2 ft sea-level rise          35.8%    52.1%    67.4%    80.4%
+
+VALIDATION
+  FEMA high-risk zone (AE, AH): 92.7% of land with less than 1 ft of dry ground, 47.8% citywide.
+     Elevation alone separates the FEMA zones about as well (AUC 0.64) as this map does (0.63), so the match
+     mostly reflects ground elevation.
+  311 tickets (220): 180 drain cleaning, 23 that mention flooding (20 separate locations), 17 other.
+     Flooding tickets: median 4.1 ft of dry ground vs 4.9 ft citywide; 48% under 4 ft vs 19%;
+     Mann-Whitney p = 0.002 (0.005 counting each location once). Small sample.
+     The other 197 tickets: no difference from the city (p = 0.33).
+
+LOW SPOTS (step7_low_spots.json)
+  The ten spots checked on aerial photos all still have less than 1 ft of dry ground, and seven are still among
+  the ten largest. Three new patches in the top ten have not been checked on aerial photos yet:
+     25.89996, -80.36322 (12.6 ac)    25.92694, -80.36741 (9.4 ac)    25.91882, -80.35064 (4.6 ac)
+
+SEA-LEVEL TREND, STRICTER TEST (seasonal cycle removed, uncertainty allows for month-to-month persistence)
+  1994-2009: 2.9 mm/yr (95% range 1.2 to 4.6)    2010-Oct 2026: 8.6 mm/yr (5.6 to 11.5)
+  The simple straight-line fits in the Step 1 notebook give 3.7 and 9.0 mm/yr.

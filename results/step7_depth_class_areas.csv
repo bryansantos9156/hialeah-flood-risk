@@ -1,0 +1,19 @@
+scenario,depth_class,area_sq_mi,percent_of_land
+baseline,below 0 ft,0.1,0.47
+baseline,0-1 ft,0.128,0.6
+baseline,1-2 ft,0.156,0.73
+baseline,2-4 ft,4.135,19.53
+baseline,4-6 ft,12.502,59.04
+baseline,over 6 ft,4.156,19.63
+slr1ft,below 0 ft,0.227,1.07
+slr1ft,0-1 ft,0.156,0.73
+slr1ft,1-2 ft,0.673,3.18
+slr1ft,2-4 ft,9.976,47.11
+slr1ft,4-6 ft,8.678,40.98
+slr1ft,over 6 ft,1.466,6.92
+slr2ft,below 0 ft,0.383,1.81
+slr2ft,0-1 ft,0.673,3.18
+slr2ft,1-2 ft,3.462,16.35
+slr2ft,2-4 ft,12.502,59.04
+slr2ft,4-6 ft,3.292,15.54
+slr2ft,over 6 ft,0.865,4.08

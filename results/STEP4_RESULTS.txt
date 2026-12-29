@@ -1,3 +1,5 @@
+NOTE (Dec 29, 2026): first version, based on the 2000-09 groundwater map. Current numbers: STEP7_RESULTS.txt
+
 Hialeah Flood-Risk Project - Step 4 results (Dec 5, 2026)
 =========================================================
 

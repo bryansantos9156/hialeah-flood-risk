@@ -1,3 +1,10 @@
+CORRECTIONS (Dec 29, 2026) -- see STEP7_RESULTS.txt for the current numbers
+  1. Test 2 below treats all 220 county 311 tickets as flooding reports. 180 of them are drain-cleaning requests
+     and only 23 mention flooding, so its conclusion does not hold as written.
+  2. In Test 1, land with less than 1 ft of dry ground includes the "below 0 ft" class. Together the two classes
+     are 91% in the FEMA high-risk zone, not 98%.
+  3. Both tests use the 2000-09 groundwater map, since replaced by a 2010-19 one.
+
 Hialeah Flood-Risk Project - Step 6: validation (Dec 5, 2026)
 =============================================================
 

@@ -1,0 +1,10 @@
+depth_class_baseline,land_sq_mi,percent_in_FEMA_AE_AH
+citywide,21.176,47.8
+below 0 ft,0.1,88.8
+0-1 ft,0.128,95.7
+1-2 ft,0.156,89.5
+2-4 ft,4.135,66.9
+4-6 ft,12.502,43.0
+over 6 ft,4.156,39.2
+all land under 1 ft,0.227,92.7
+all land under 2 ft,0.383,91.4

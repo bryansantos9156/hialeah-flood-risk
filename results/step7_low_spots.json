@@ -1,0 +1,117 @@
+{
+ "checked": [
+  {
+   "near": "W 38th Ave, Hialeah, Florida, 33018",
+   "lat": 25.92438,
+   "lon": -80.36236,
+   "aerial_check": "wooded area",
+   "acres_v1": 13.6,
+   "acres": 15.8,
+   "rank_on_new_map": 1
+  },
+  {
+   "near": "NW 169th St, Hialeah, Florida, 33018",
+   "lat": 25.92662,
+   "lon": -80.35631,
+   "aerial_check": "wooded area",
+   "acres_v1": 5.6,
+   "acres": 6.5,
+   "rank_on_new_map": 7
+  },
+  {
+   "near": "Hialeah, Florida",
+   "lat": 25.92187,
+   "lon": -80.36009,
+   "aerial_check": "warehouse",
+   "acres_v1": 5.5,
+   "acres": 7.5,
+   "rank_on_new_map": 5
+  },
+  {
+   "near": "10294-10320 NW 142nd St, Hialeah, Florida, 33018",
+   "lat": 25.90179,
+   "lon": -80.36314,
+   "aerial_check": "retention pond",
+   "acres_v1": 5.4,
+   "acres": 5.6,
+   "rank_on_new_map": 8
+  },
+  {
+   "near": "Hialeah, Florida",
+   "lat": 25.9002,
+   "lon": -80.34975,
+   "aerial_check": "retention pond",
+   "acres_v1": 5.4,
+   "acres": 6.8,
+   "rank_on_new_map": 6
+  },
+  {
+   "near": "8565 NW 107th Ave, Hialeah, Florida, 33018",
+   "lat": 25.90115,
+   "lon": -80.37106,
+   "aerial_check": "retention pond",
+   "acres_v1": 3.2,
+   "acres": 3.2,
+   "rank_on_new_map": 11
+  },
+  {
+   "near": "8200-8598 W 33rd Ave, Hialeah, Florida, 33018",
+   "lat": 25.9,
+   "lon": -80.35327,
+   "aerial_check": "wooded area",
+   "acres_v1": 2.8,
+   "acres": 4.6,
+   "rank_on_new_map": 9
+  },
+  {
+   "near": "I-75 N, Hialeah, Florida, 33018",
+   "lat": 25.90487,
+   "lon": -80.34862,
+   "aerial_check": "detention basin",
+   "acres_v1": 2.6,
+   "acres": 3.1,
+   "rank_on_new_map": 12
+  },
+  {
+   "near": "W Okeechobee Rd, Hialeah, Florida, 33010",
+   "lat": 25.83997,
+   "lon": -80.30349,
+   "aerial_check": "underpass",
+   "acres_v1": 1.9,
+   "acres": 2.1,
+   "rank_on_new_map": 16
+  },
+  {
+   "near": "3331 W 99th Pl, Hialeah, Florida, 33018",
+   "lat": 25.91307,
+   "lon": -80.35232,
+   "aerial_check": "detention basin",
+   "acres_v1": 1.7,
+   "acres": 8.4,
+   "rank_on_new_map": 4
+  }
+ ],
+ "new_top10_not_checked": [
+  {
+   "lat": 25.89996,
+   "lon": -80.36322,
+   "acres": 12.6,
+   "rank_on_new_map": 2,
+   "aerial_check": "not checked yet"
+  },
+  {
+   "lat": 25.92694,
+   "lon": -80.36741,
+   "acres": 9.4,
+   "rank_on_new_map": 3,
+   "aerial_check": "not checked yet"
+  },
+  {
+   "lat": 25.91882,
+   "lon": -80.35064,
+   "acres": 4.6,
+   "rank_on_new_map": 10,
+   "aerial_check": "not checked yet"
+  }
+ ]
+}
