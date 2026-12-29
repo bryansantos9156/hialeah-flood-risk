@@ -7,6 +7,8 @@ Runs inside ArcGIS Pro (notebook or Python window).
 Scenarios: today, +1 ft and +2 ft of sea-level rise. Simplifying assumption: the water
 table rises 1:1 with sea level (an upper-bound assumption -- see notes in the report).
 Lakes and canals are masked out so open water is not counted as land.
+
+First version (2000-09 groundwater). step7_update_groundwater.py has the current baseline.
 """
 import os, json, time, csv, urllib.request, urllib.parse
 import arcpy, numpy as np

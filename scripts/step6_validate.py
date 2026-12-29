@@ -5,6 +5,9 @@ Hialeah Flood-Risk Project -- Step 6: does the map match real flood evidence?
   Test 2: Miami-Dade 311 "flooding or drainage" reports in Hialeah, 2013-2026: do reports come from places
           with less dry ground than the city as a whole?
 Also adds FEMA zones, 311 points, hotspot points and city aerial photos to the map for a visual check.
+
+First version (2000-09 groundwater). step7_update_groundwater.py has the current baseline and corrects Test 2:
+most of the 311 tickets matched here are drain-cleaning requests, not flooding.
 """
 import os, json, time, csv, urllib.request, urllib.parse
 import arcpy, numpy as np
