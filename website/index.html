@@ -45,6 +45,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--teal)}
 .presets button{font:600 15px Barlow;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--teal);background:transparent;color:var(--teal);cursor:pointer}
 .presets button[aria-pressed=true]{background:var(--teal);color:var(--bg)}
 button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.resp{border:0;padding:0;margin:14px 0 0}.resp legend{font-weight:600;padding:0}
 .note{font-size:13px;color:var(--mute);margin:6px 0 0}
 .big{margin:22px 0 4px;font-family:"Barlow Condensed";font-weight:700;font-size:clamp(40px,6vw,64px);line-height:1;color:#c40000}
 .bigl{font-size:16px;margin:0}
@@ -58,28 +59,31 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-o
 @media(max-width:820px){.main{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="band top"><div class="wrap">
-  <h1>Two feet of sea-level rise would leave most of Hialeah with less than 4 feet of dry ground</h1>
-  <p class="byline mute">How much "sponge" sits between Hialeah's streets and the wet-season water table, and how fast it shrinks as the sea rises. An independent GIS analysis by Bryan Santos, B.S. Environmental Engineering, FIU, December 2026.</p>
+  <h1>Two feet of sea-level rise could leave up to 80% of Hialeah with less than 4 feet of dry ground</h1>
+  <p class="byline mute">How much "sponge" sits between Hialeah's streets and the wet-season water table, and how fast it shrinks as the sea rises. An independent GIS analysis by Bryan Santos, Environmental Engineering student at Florida International University (FIU), December 2026.</p>
   <div class="main">
     <div>
       <div class="mapbox"><canvas id="map" aria-label="Map of Hialeah colored by depth to the water table"></canvas>
         <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zr" aria-label="Show the whole city">All</button></div>
         <div class="readout" id="readout">Loading the lidar grid…</div></div>
-      <p class="note">Zoom with + and &minus; or double-click; drag to move around when zoomed in. Each square is 20 m (66 ft). Black outline: city limits. Gray: major roads. Blue: canals and lakes. Numbered dots: the ten largest low spots today.</p>
+      <p class="note">Zoom with + and &minus; or double-click; drag to move around when zoomed in. Each square is 20 m (66 ft). Black outline: city limits. Gray: major roads. Blue: canals and lakes. Numbered dots: ten low spots checked on aerial photos.</p>
     </div>
     <div class="ctl">
-      <label for="slr">Sea-level rise (water table raised by)</label>
+      <label for="slr">Sea-level rise</label>
       <div class="rise" id="riseTxt">+0.0 ft</div>
       <input type="range" id="slr" min="0" max="3" step="0.1" value="0">
       <div class="ticks"><span>0</span><span>1 ft</span><span>2 ft</span><span>3 ft</span></div>
       <div class="presets" id="presets">
         <button data-r="0" aria-pressed="true">Baseline</button><button data-r="1" aria-pressed="false">+1 ft</button><button data-r="2" aria-pressed="false">+2 ft</button><button data-r="3" aria-pressed="false">+3 ft</button>
       </div>
-      <p class="note">Baseline is the USGS 2000–09 average October water table. Sea level at Virginia Key has already risen about 0.4 ft since then.</p>
+      <fieldset class="resp"><legend>How much of that rise reaches Hialeah's groundwater?</legend>
+        <div class="presets" id="resp"><button data-f="0.25" aria-pressed="false">25%</button><button data-f="0.5" aria-pressed="false">50%</button><button data-f="0.75" aria-pressed="false">75%</button><button data-f="1" aria-pressed="true">100% (upper bound)</button></div></fieldset>
+      <p class="note" id="wt" aria-live="polite"></p>
+      <p class="note">Baseline is Miami-Dade County's average October water table for 2010–19. Sea level at Virginia Key has already risen about 0.2 ft since then.</p>
       <p class="big" id="big">–</p>
-      <p class="bigl">of Hialeah's land has <b>less than 1 ft</b> of dry ground above the water table <span class="mute" id="bigsq"></span></p>
+      <p class="bigl">of Hialeah's land has <b>less than 4 ft</b> of dry ground above the water table <span class="mute" id="bigsq"></span></p>
       <div class="kpis">
-        <div class="kpi"><b id="k4">–</b>of land with less than 4 ft</div>
+        <div class="kpi"><b id="k1">–</b>of land with less than 1 ft</div>
         <div class="kpi"><b id="kmed">–</b>median dry ground</div>
       </div>
       <div class="bar" id="bar" role="img" aria-label="Share of land in each depth class"></div>
@@ -100,13 +104,13 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-o
 </style>
 <section class="band" style="background:var(--panel)"><div class="wrap">
   <h2>The city sits on a plateau, so each foot of rise moves a large share of it at once</h2>
-  <p class="mute" style="max-width:70ch">Checked against independent evidence: 98% of land with less than 1 ft of dry ground lies in FEMA's high-risk flood zone (48% citywide), and Miami-Dade 311 flooding reports come disproportionately from lower-lying areas (p = 0.001). 57% of Hialeah's land has 4–6 ft of dry ground today. Because so much of the city is at nearly the same depth, the share with less than 4 ft jumps from 7% to 64% with 2 ft of rise, while the severe class (less than 1 ft) grows about 3.5×.</p>
+  <p class="mute" style="max-width:70ch">At baseline, 59% of Hialeah's land has 4–6 ft of dry ground. Because so much of the city is at nearly the same depth, the share with less than 4 ft goes from 21% to as much as 80% with 2 ft of sea-level rise, or 52% if only half of the rise reaches the groundwater. As a check, 93% of land with less than 1 ft of dry ground lies in FEMA's high-risk flood zone, compared with 48% citywide. Of 220 Miami-Dade 311 drainage tickets, only 23 mention flooding, and those sit where dry ground is thinner (median 4.1 ft, compared with 4.9 ft citywide).</p>
   <div class="two">
     <div><div class="fig" id="curve" aria-label="Share of land below each depth threshold as sea level rises"></div></div>
     <div>
-      <h3 style="margin:0 0 8px;font-size:18px">Largest low spots today (less than 1 ft of dry ground)</h3>
+      <h3 style="margin:0 0 8px;font-size:18px">Ten low spots checked on aerial photos (less than 1 ft of dry ground)</h3>
       <ol class="hs" id="hs"></ol>
-      <p class="note">Addresses are the nearest street from a reverse lookup. Each spot was checked by hand against the City of Hialeah's 2026 aerial photos: half are stormwater retention or detention basins (low by design), three are wooded land, and two are built up (a warehouse and the W Okeechobee Rd underpass).</p>
+      <p class="note">Addresses are the nearest street from a reverse lookup. These were the ten largest on the first version of this map, and seven are still in the top ten. Each was checked by hand against the City of Hialeah's 2026 aerial photos: half are stormwater retention or detention basins (low by design), three are wooded land, and two are built up (a warehouse and the W Okeechobee Rd underpass).</p>
     </div>
   </div>
 </div></section>
@@ -125,22 +129,23 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-o
       <p class="eq">Depth to water = ground elevation − October groundwater level (both ft, NAVD 88)</p>
       <ol>
         <li>Ground elevation: USGS 3DEP 1 m bare-earth lidar (Miami-Dade, 2023), averaged to 5 m cells.</li>
-        <li>Groundwater: USGS contours of the mean October water level, 2000–09, interpolated to a surface.</li>
+        <li>Groundwater: Miami-Dade County contours of the average October water level, 2010–19 (0.2 ft apart), interpolated to a surface.</li>
         <li>Lakes and canals removed using City of Hialeah GIS layers (canal widths 20–50 m, 10 m lake banks).</li>
-        <li>Sea-level rise modeled by raising the water table 1:1. Areas computed on 21.2 sq mi of land at 5 m resolution.</li>
-        <li>Context: NOAA's Virginia Key tide gauge shows 6.4 mm/yr of rise since 1994, and 9.0 mm/yr since 2010.</li>
+        <li>Sea-level rise modeled by raising the water table evenly, by 25% to 100% of the rise. Areas computed on 21.2 sq mi of land at 5 m resolution.</li>
+        <li>Context: NOAA's Virginia Key tide gauge shows 6.4 mm/yr of rise since 1994, and 9.0 mm/yr since 2010. Part of the recent speed-up is natural ocean variability.</li>
       </ol>
     </div>
     <div>
       <h3>Limitations</h3>
       <ul>
-        <li>A 1:1 rise of inland groundwater is an upper bound. Canal levels are controlled by flood-control structures.</li>
-        <li>The groundwater map is a 2000–09 average, so present conditions likely sit between baseline and +1 ft.</li>
+        <li>The 100% setting is an upper bound for sea-level rise. Canal levels are controlled, and the real share under Hialeah was not modeled here. More rain or higher Everglades water levels could raise groundwater separately.</li>
+        <li>The baseline choice matters. The first version used a USGS map for 2000–09, which put the water table about 0.7 ft lower and the share under 4 ft at 7% instead of 21%.</li>
         <li>These are average October levels, not storm peaks, when the water table rises higher for a time.</li>
-        <li>Contours are 1 ft apart and interpolated, and lidar can include small artifacts.</li>
+        <li>The match with FEMA zones comes mostly from ground elevation, so it does not prove the groundwater layer by itself.</li>
+        <li>Contours are interpolated, and lidar can include small artifacts.</li>
       </ul>
       <h3>Sources</h3>
-      <p>USGS 3D Elevation Program, 1 m DEM, project FL_MiamiDade_D23. Prinos, S.T., and Dixon, J.F., 2016, USGS Scientific Investigations Report 2016-5005 and data release (<a href="https://doi.org/10.5066/F7M61H9W">doi:10.5066/F7M61H9W</a>). City of Hialeah GIS (boundary, lakes, canals, roads). NOAA CO-OPS station 8723214, Virginia Key.</p>
+      <p>USGS 3D Elevation Program, 1 m DEM, project FL_MiamiDade_D23. Miami-Dade County, <a href="https://opendata.miamidade.gov/datasets/f919d99256624a73bfe2833feaa723e4">Groundwater Level Average October, 2010–2019</a>. First version: Prinos, S.T., and Dixon, J.F., 2016, USGS Scientific Investigations Report 2016-5005 and data release (<a href="https://doi.org/10.5066/F7M61H9W">doi:10.5066/F7M61H9W</a>). City of Hialeah GIS (boundary, lakes, canals, roads, FEMA flood zones, aerial photos). Miami-Dade County 311 Service Requests. NOAA CO-OPS station 8723214, Virginia Key.</p>
     </div>
   </div>
 </div></section>
@@ -151,7 +156,7 @@ const CLS=[{l:"below 0 ft",c:"#730000",u:0},{l:"0–1 ft",c:"#e60000",u:1},{l:"1
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtRoad=n=>n.replace(/\b(Nw|Ne|Sw|Se|Sr|Tpke|Ext)\b/g,m=>({Nw:"NW",Ne:"NE",Sw:"SW",Se:"SE",Sr:"SR",Tpke:"Tpke",Ext:"Ext"}[m])).replace(/(\d+)(St|Nd|Rd|Th)\b/g,(m,a,b)=>a+b.toLowerCase());
-let G,C,V,rise=0,sel=-1,lut=new Uint32Array(256);
+let G,C,V,sea=0,resp=1,rise=0,sel=-1,lut=new Uint32Array(256);
 const cv=$("map"),ctx=cv.getContext("2d"),off=document.createElement("canvas"),octx=off.getContext("2d");
 let img,cells,scale=1,z=1,vx=0,vy=0,cw=0,chh=0;
 const ZMAX=12;
@@ -204,15 +209,17 @@ function labelRoads(cs){
     ctx.lineWidth=3;ctx.strokeStyle=cs.getPropertyValue("--bg");ctx.strokeText(want[n],0,-3);ctx.fillStyle=cs.getPropertyValue("--ink");ctx.fillText(want[n],0,-3);ctx.restore()});
 }
 
-function curveAt(r){const i=Math.round(r*10);return C.percent_of_land[i]}
+function curveAt(r){return C.percent_of_land[Math.round(r/C.step_ft)]}
 function update(){
-  $("riseTxt").textContent="+"+rise.toFixed(1)+" ft";
-  document.querySelectorAll("#presets button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.r===rise)));
+  $("riseTxt").textContent="+"+sea.toFixed(1)+" ft";
+  $("wt").textContent=sea?"Water table raised "+rise.toFixed(2)+" ft":"Water table at its baseline level";
+  document.querySelectorAll("#resp button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.f===resp)));
+  document.querySelectorAll("#presets button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.r===sea)));
   const p=curveAt(rise),u1=p[0]+p[1],u4=p[0]+p[1]+p[2]+p[3];
-  $("big").textContent=u1.toFixed(1)+"%";
-  $("bigsq").textContent="("+(u1/100*C.land_sq_mi).toFixed(2)+" sq mi)";
-  $("k4").textContent=u4.toFixed(0)+"%";
-  $("kmed").textContent=(C.median_depth_today_ft-rise).toFixed(1)+" ft";
+  $("big").textContent=u4.toFixed(0)+"%";
+  $("bigsq").textContent="("+(u4/100*C.land_sq_mi).toFixed(1)+" sq mi)";
+  $("k1").textContent=u1.toFixed(1)+"%";
+  $("kmed").textContent=(C.median_depth_baseline_ft-rise).toFixed(1)+" ft";
   $("bar").innerHTML=p.map((v,i)=>`<span style="width:${v}%;background:${CLS[i].c}" title="${CLS[i].l}: ${v}%"></span>`).join("");
   $("legend").innerHTML=p.map((v,i)=>`<li><i style="background:${CLS[i].c}"></i>${CLS[i].l}<em>${v.toFixed(1)}%</em></li>`).join("")+`<li><i style="background:var(--water)"></i>lakes, canals</li>`;
   if(G){paintGrid();draw()}
@@ -226,18 +233,19 @@ function drawCurve(){
   let g=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
   [0,25,50,75,100].forEach(v=>g+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v}%</text>`);
   [0,1,2,3].forEach(r=>g+=`<text x="${X(r)}" y="${m.t+ih+18}" text-anchor="middle" font-size="12" fill="var(--mute)">${r?"+"+r+" ft":"baseline"}</text>`);
-  g+=`<text x="${m.l+iw/2}" y="${H-4}" text-anchor="middle" font-size="12" fill="var(--mute)">sea-level rise (water table raised)</text>`;
-  g+=`<line x1="${X(rise)}" x2="${X(rise)}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--teal)" stroke-width="2" stroke-dasharray="4 3"/>`;
-  series.forEach(se=>{const pts=C.rises_ft.map((r,i)=>[X(r),Y(C.percent_of_land[i].slice(0,se.k).reduce((a,b)=>a+b,0))]);
+  g+=`<text x="${m.l+iw/2}" y="${H-4}" text-anchor="middle" font-size="12" fill="var(--mute)">sea-level rise</text>`;
+  g+=`<line x1="${X(sea)}" x2="${X(sea)}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--teal)" stroke-width="2" stroke-dasharray="4 3"/>`;
+  series.forEach(se=>{const val=x=>curveAt(x*resp).slice(0,se.k).reduce((a,b)=>a+b,0),pts=Array.from({length:31},(_,i)=>[X(i/10),Y(val(i/10))]);
     g+=`<polyline fill="none" stroke="${se.c}" stroke-width="2.5" points="${pts.map(p=>p.join(",")).join(" ")}"/>`;
-    const last=pts[pts.length-1],cur=C.percent_of_land[Math.round(rise*10)].slice(0,se.k).reduce((a,b)=>a+b,0);
-    g+=`<circle cx="${X(rise)}" cy="${Y(cur)}" r="4.5" fill="${se.c}"/>`;
+    const last=pts[pts.length-1],cur=val(sea);
+    g+=`<circle cx="${X(sea)}" cy="${Y(cur)}" r="4.5" fill="${se.c}"/>`;
     g+=`<text x="${last[0]+6}" y="${last[1]+4}" font-size="12.5" fill="${se.c}" font-weight="600">${W<520?se.n.replace("less than ","<"):se.n}</text>`});
   s.innerHTML=g+"</svg>";
 }
 
-function setRise(r){rise=Math.round(Math.min(3,Math.max(0,r))*10)/10;$("slr").value=rise;update()}
+function setRise(r){sea=Math.round(Math.min(3,Math.max(0,r))*10)/10;rise=Math.round(sea*resp/C.step_ft)*C.step_ft;$("slr").value=sea;update()}
 $("slr").addEventListener("input",e=>setRise(+e.target.value));
+$("resp").addEventListener("click",e=>{const b=e.target.closest("button");if(b){resp=+b.dataset.f;setRise(sea)}});
 $("presets").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setRise(+b.dataset.r)});
 
 function readAt(ev){
@@ -258,7 +266,7 @@ $("zin").addEventListener("click",()=>zoomAt(2));$("zout").addEventListener("cli
 $("zr").addEventListener("click",()=>{z=1;vx=0;vy=0;syncZoomUI();draw()});
 
 function renderHotspots(){
-  $("hs").innerHTML=V.hotspots.map((h,i)=>`<li data-i="${i}" tabindex="0"><span class="n">${i+1}</span><span>${esc(String(h.near).replace(/, Florida/,""))}<br><span class="mute" style="font-size:14px">Aerial check: ${esc(h.note||"not checked")}</span></span><span class="a">${esc(h.acres)} ac</span></li>`).join("");
+  $("hs").innerHTML=V.hotspots.map((h,i)=>`<li data-i="${i}" tabindex="0"><span class="n">${i+1}</span><span>${esc(String(h.near).replace(/, Florida/,""))}<br><span class="mute" style="font-size:14px">${esc(h.note||"not checked")}</span></span><span class="a">${esc(h.acres)} ac</span></li>`).join("");
   $("hs").addEventListener("click",e=>{const li=e.target.closest("li");if(!li)return;sel=+li.dataset.i===sel?-1:+li.dataset.i;
     document.querySelectorAll("#hs li").forEach(x=>x.classList.toggle("on",+x.dataset.i===sel));
     if(sel>=0){const h=V.hotspots[sel];zoomTo(h.xy[0],h.xy[1],6);$("map").scrollIntoView({behavior:"smooth",block:"center"})}else draw()});
